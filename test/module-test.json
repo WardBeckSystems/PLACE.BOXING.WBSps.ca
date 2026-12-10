@@ -1,0 +1,8 @@
+{
+  "views": [
+    {"view": "boxing", "minModules": 3, "models": ["M456", "M456B", "M477"]}
+  ],
+  "api": [
+    {"path": "/api/boxing", "keys": ["venue", "pick", "positions", "master"]}
+  ]
+}
