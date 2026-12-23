@@ -36,12 +36,12 @@ const ring = (slot: number, count: number, radius: number, turn: number): [numbe
 
 /** The BOXING place. Why: the venue kit draws and pans from it. */
 export const BOXING = sport(SIZE, {
-  key: 'boxing', name: 'BOXING', camY: 9, z0: 6, hmax: 2.8, r: 0.32,
+  key: 'boxing', name: 'BOXING', cameraHeight: 9, cameraDepth: 6, hmax: 2.8, radius: 0.32,
   fit: [[-SIZE.A * 1.3, 0, SIZE.ZC], [SIZE.A * 1.3, 0, SIZE.ZC], [0, 5, SIZE.ZC + SIZE.B * 1.35], [0, 0, SIZE.ZC - SIZE.B * 1.25]],
   home: (positionIndex) => (positionIndex < 2 ? ring(positionIndex, 2, 0.08, 0.25) : positionIndex < 4 ? ring(positionIndex - 2, 2, 0.2, 0.125) : positionIndex < 8 ? ring(positionIndex - 4, 4, 0.38, 0.125) : ring(positionIndex - 8, 8, 0.82, 1 / 16)),
   ground: (worldAcross, worldDepth) => (inRing(worldAcross, worldDepth) ? UP : 0),
   drawFloor: (draw: Draw) => {
-    const { poly: polygon, c: colours } = draw;
+    const { polygon: polygon, colours: colours } = draw;
     // The crowd that rises all around, the arena floor, the ringside tables.
     stands(draw, SIZE, 1.02, 1.5, 6, 0.6);
     polygon(oval(SIZE, 1.02, 0), colours.floor);
